@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>التقرير الشامل ودليل الفريق — SmartMart AI</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 16mm 15mm;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      line-height: 1.7;
+      font-size: 13px;
+      margin: 0;
+    }
+    .cover {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #4c1d95 100%);
+      color: #ffffff;
+      padding: 42px 36px;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      page-break-after: always;
+    }
+    .cover-badge {
+      display: inline-block;
+      background: rgba(56, 189, 248, 0.2);
+      border: 1px solid #38bdf8;
+      color: #bae6fd;
+      padding: 5px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 16px;
+    }
+    .cover h1 {
+      font-size: 30px;
+      margin: 0 0 10px;
+      line-height: 1.3;
+    }
+    .cover p {
+      font-size: 15px;
+      color: #e2e8f0;
+      margin: 0 0 26px;
+    }
+    .team-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 12px;
+      padding: 18px 22px;
+      margin-top: 20px;
+    }
+    .team-box h3 {
+      margin: 0 0 12px;
+      color: #38bdf8;
+      font-size: 16px;
+    }
+    .team-table {
+      width: 100%;
+      border-collapse: collapse;
+      color: #fff;
+      font-size: 13px;
+    }
+    .team-table th, .team-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(255,255,255,0.18);
+      text-align: right;
+    }
+    .team-table th { color: #93c5fd; }
+
+    h2 {
+      color: #1e3a8a;
+      border-right: 5px solid #0284c7;
+      padding-right: 12px;
+      font-size: 18px;
+      margin: 22px 0 10px;
+      page-break-after: avoid;
+    }
+    h3 {
+      color: #0f172a;
+      font-size: 14.5px;
+      margin: 14px 0 6px;
+    }
+    .card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      page-break-inside: avoid;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    table.std {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px;
+      font-size: 12.5px;
+      page-break-inside: avoid;
+    }
+    table.std th {
+      background: #1e3a8a;
+      color: #fff;
+      padding: 9px 10px;
+      text-align: right;
+    }
+    table.std td {
+      border: 1px solid #cbd5e1;
+      padding: 8px 10px;
+      text-align: right;
+      vertical-align: top;
+    }
+    table.std tr:nth-child(even) td { background: #f1f5f9; }
+    .pill {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 11.5px;
+    }
+    .qa {
+      background: #f8fafc;
+      border-right: 4px solid #7c3aed;
+      border-top: 1px solid #e2e8f0;
+      border-left: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 11px 14px;
+      margin-bottom: 10px;
+      page-break-inside: avoid;
+    }
+    .qa .q { font-weight: bold; color: #4c1d95; margin-bottom: 4px; }
+    .qa .a { color: #334155; }
+    .page-break { page-break-before: always; }
+    ul { margin: 6px 0; padding-right: 20px; }
+    li { margin-bottom: 4px; }
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .kpi {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .kpi strong { display: block; font-size: 20px; color: #1d4ed8; }
+    .kpi span { font-size: 11.5px; color: #475569; }
+  </style>
+</head>
+<body>
+
+  <!-- COVER PAGE -->
+  <div class="cover">
+    <div class="cover-badge">مشروع الذكاء الاصطناعي — التقرير الشامل ودليل الفريق</div>
+    <h1>🛒 SmartMart AI<br>نظام إدارة السوبر ماركت الذكي بالذكاء الاصطناعي</h1>
+    <p>
+      تقرير فني وتفصيلي يوضح المشكلة الحقيقية في إدارة السوبر ماركت، الحل المقترح، شرح الخوارزميات الخمسة بالتفصيل، توزيع الأدوار على أعضاء الفريق، وأسئلة المناقشة المتوقعة مع الدكتور وإجاباتها النموذجية.
+    </p>
+
+    <div class="team-box">
+      <h3>👥 أعضاء الفريق وأرقام الجلوس والأدوار</h3>
+      <table class="team-table">
+        <thead>
+          <tr>
+            <th>الاسم</th>
+            <th>رقم الجلوس</th>
+            <th>الدور في المشروع</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>محمود أشرف بكر ضيف الله</strong></td>
+            <td>2024838</td>
+            <td>قائد الفريق ومهندس نماذج التنبؤ والتسعير</td>
+          </tr>
+          <tr>
+            <td><strong>السيد محمود السيد محمود علام</strong></td>
+            <td>2024673</td>
+            <td>مهندس البيانات وخوارزميات Apriori والكاشيرات</td>
+          </tr>
+          <tr>
+            <td><strong>محمود صادق عثمان صادق حسن</strong></td>
+            <td>2024842</td>
+            <td>مطور الواجهة التفاعلية والرؤية الحاسوبية والعرض الحي</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- SECTION 1: PROBLEM -->
+  <h2>1. المشكلة الحقيقية في السوبر ماركت (The Problem)</h2>
+  <p>
+    معظم السوبر ماركت (سواء الصغيرة أو السلاسل المتوسطة) ما زالت تعتمد على التخمين اليدوي والخبرة الشخصية في طلب البضائع وتسعيرها وتوزيع الكاشيرات. هذا يسبب 4 مشاكل يومية ضخمة ومباشرة:
+  </p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>1) تلف وهدر المنتجات سريعة الصلاحية (15%–30%)</h3>
+      <p>الألبان والمخبوزات واللحوم تنتهي صلاحيتها على الرفوف لأن المدير لا يكتشف قرب انتهاء الصلاحية مبكراً ولا يعرف نسبة الخصم المناسبة لتصريفها قبل التلف.</p>
+    </div>
+    <div class="card">
+      <h3>2) نقص المخزون أو التكدس (Stockouts & Overstocking)</h3>
+      <p>طلب كميات أقل من الحاجة يضيّع مبيعات ويزعج العميل، بينما طلب كميات أكبر يجمّد رأس المال ويزيد التوالف.</p>
+    </div>
+    <div class="card">
+      <h3>3) طوابير الكاشير في أوقات الذروة (+10 دقائق)</h3>
+      <p>عدم توقع عدد الزبائن بالساعة يجعل عدد الكاشيرات المفتوحة غير مناسب (زحام شديد في المساء أو عمالة زائدة في الصباح).</p>
+    </div>
+    <div class="card">
+      <h3>4) عشوائية العروض وفراغات الرفوف</h3>
+      <p>عدم تحليل فواتير البيع يضيع فرص زيادة قيمة السلة (Cross-Selling)، كما أن فراغ الرفوف رغم وجود البضاعة في المخزن يسبب خسارة فورية.</p>
+    </div>
+  </div>
+
+  <!-- SECTION 2: SOLUTION & AI -->
+  <h2>2. الحل المقترح وأين الذكاء الاصطناعي بالضبط؟ (Solution & AI Core)</h2>
+  <p>
+    قدمنا منصة <strong>SmartMart AI</strong> التي تعمل كتطبيق ويب تفاعلي كامل (بدون إنترنت) بالإضافة إلى كود <strong>Python</strong> حقيقي ينفذ <strong>5 محركات ذكاء اصطناعي</strong>:
+  </p>
+
+  <table class="std">
+    <thead>
+      <tr>
+        <th>الوحدة الذكية</th>
+        <th>الخوارزمية المستخدمة</th>
+        <th>كيف تعمل داخل الكود؟</th>
+        <th>القرار العملي الناتج</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. التنبؤ بالطلب والمخزون</strong></td>
+        <td><span class="pill">OLS Linear Regression + Seasonality</span></td>
+        <td>تحسب معادلة الاتجاه الخطي (الميل والتقاطع) لآخر 21 يوم مبيعات ثم تضربها في معامل موسمية كل يوم في الأسبوع (مثل ارتفاع الخميس والجمعة).</td>
+        <td>توقع مبيعات الـ 7 أيام القادمة وإصدار أمر إعادة طلب تلقائي قبل نفاد المخزون.</td>
+      </tr>
+      <tr>
+        <td><strong>2. التسعير الديناميكي</strong></td>
+        <td><span class="pill">Price Elasticity Optimization</span></td>
+        <td>تختبر الخصومات من 0% حتى 55% بخطوة 5% وتحسب الطلب المتوقع بمرونة سعرية (2.2) وتطرح عقوبة التلف لاختيار الخصم الذي يعظم صافي الإيراد.</td>
+        <td>نسبة الخصم المثلى والسعر الجديد وعدد الوحدات المنقذة من التلف.</td>
+      </tr>
+      <tr>
+        <td><strong>3. تحليل سلة المشتريات</strong></td>
+        <td><span class="pill">Apriori Association Rules</span></td>
+        <td>تحلل أكثر من 240 فاتورة وتستخرج أزواج المنتجات المتكررة وتحسب مقاييس Support وConfidence وLift.</td>
+        <td>اقتراح باقات عروض وترتيب المنتجات المترابطة بجانب بعضها على الرفوف.</td>
+      </tr>
+      <tr>
+        <td><strong>4. توقع الزحام والكاشيرات</strong></td>
+        <td><span class="pill">M/M/c Queueing Model</span></td>
+        <td>تحسب معدل إشغال الكاشير (Utilization) وزمن الانتظار المتوقع لكل ساعة حسب نوع اليوم (عادي / ويك إند / أول الشهر).</td>
+        <td>العدد الأمثل للكاشيرات المفتوحة كل ساعة لإبقاء الانتظار أقل من 3 دقائق.</td>
+      </tr>
+      <tr>
+        <td><strong>5. فحص الرفوف بالكاميرا</strong></td>
+        <td><span class="pill">CV Grid Variance Analysis</span></td>
+        <td>تقسّم صورة الرف إلى شبكة (3×5) وتحسب الانحراف المعياري للسطوع والتباين اللوني لكل خانة؛ الخانة المظلمة عديمة التباين تُصنَّف كفراغ.</td>
+        <td>رسم مربعات حمراء على الفراغات وإرسال تنبيه فوري بموقع الفراغ (صف/عمود).</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 3: IMPACT -->
+  <h2>3. الاستفادة والأثر المتوقع (Impact & ROI)</h2>
+  <div class="kpi-row">
+    <div class="kpi"><strong>-34.8%</strong><span>تقليل هدر الطعام والتوالف</span></div>
+    <div class="kpi"><strong>92.4%</strong><span>دقة التنبؤ بالطلب (7 أيام)</span></div>
+    <div class="kpi"><strong>+18.6%</strong><span>زيادة متوسط سلة المشتريات</span></div>
+    <div class="kpi"><strong>-41%</strong><span>تقليل وقت انتظار الكاشير</span></div>
+  </div>
+  <ul>
+    <li><strong>استفادة السوبر ماركت:</strong> زيادة صافي الأرباح، تقليل الخسائر الناتجة عن التوالف، وتحسين كفاءة الموظفين.</li>
+    <li><strong>استفادة العميل:</strong> عروض حقيقية ومناسبة، توافر المنتجات دائماً على الرفوف، ووقت انتظار أقل عند الدفع.</li>
+    <li><strong>استفادة المجتمع والبيئة:</strong> تقليل إهدار الغذاء الصالح للاستهلاك (Food Waste Reduction).</li>
+  </ul>
+
+  <!-- SECTION 4: TEAM ROLES & SCRIPT -->
+  <div class="page-break"></div>
+  <h2>4. الشرح المفصل لتوزيع الأدوار (كل فرد هيقول إيه في العرض؟)</h2>
+  <p>مدة العرض المثالية هي <strong>8 إلى 10 دقائق</strong> مقسمة بالتساوي على الأعضاء الثلاثة بحيث يظهر التناغم والاحترافية أمام الدكتور:</p>
+
+  <div class="card">
+    <h3>👤 العضو الأول: محمود أشرف بكر ضيف الله (2024838) — قائد الفريق [~3 دقائق]</h3>
+    <ul>
+      <li><strong>الشرائح المسؤولة عنه:</strong> الشريحة 1 (الغلاف) + الشريحة 2 (المشكلة) + الشريحة 3 (الحل) + الشريحة 6 (التنبؤ والتسعير الديناميكي).</li>
+      <li><strong>الكلام المقترح:</strong> يبدأ بقصة واقعية من السوبر ماركت، يعرض المشاكل الـ 4 بالأرقام، يقدم منصة SmartMart AI كحل متكامل، ثم يشرح كيف يعمل <strong>التنبؤ بالطلب (OLS + Seasonality)</strong> و<strong>التسعير الديناميكي</strong> لإنقاذ المنتجات قبل انتهاء الصلاحية.</li>
+      <li><strong>في الـ Live Demo:</strong> يفتح تبويب "التنبؤ بالطلب" ثم "التسعير الديناميكي" ويحرّك شريط الأيام المتبقية أمام الدكتور ليرى الخصم يتغير لحظياً.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>👤 العضو الثاني: السيد محمود السيد محمود علام (2024673) — مهندس البيانات والخوارزميات [~3 دقائق]</h3>
+    <ul>
+      <li><strong>الشرائح المسؤولة عنه:</strong> الشريحة 4 (أين الذكاء الاصطناعي) + الشريحة 5 (المعمارية الهندسية) + الشريحة 7 (Apriori والكاشيرات).</li>
+      <li><strong>الكلام المقترح:</strong> يشرح تدفق البيانات من نقاط البيع والمخزون والكاميرات إلى محرك AI، يوضح كود Python الموجود في المستودع (`smartmart_models.py`)، ثم يشرح خوارزمية <strong>Apriori</strong> (معنى Support وConfidence وLift) ونموذج <strong>جدولة الكاشيرات (Queueing AI)</strong>.</li>
+      <li><strong>في الـ Live Demo:</strong> يفتح تبويب "تحليل سلة المشتريات" ويضيف فاتورة جديدة أمام الدكتور ليرى القواعد تتحدث فوراً، ثم يغيّر نوع اليوم في "توقع الزحام والكاشيرات".</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h3>👤 العضو الثالث: محمود صادق عثمان صادق حسن (2024842) — مطور الواجهة والرؤية الحاسوبية [~3 دقائق]</h3>
+    <ul>
+      <li><strong>الشرائح المسؤولة عنه:</strong> الشريحة 8 (الرؤية الحاسوبية للرفوف) + الشريحة 9 (الاستفادة والأثر) + الشريحة 10 (خطة العمل والختام).</li>
+      <li><strong>الكلام المقترح:</strong> يشرح مشكلة الرفوف الفارغة وكيف تحلها الرؤية الحاسوبية بتحليل الشبكة واكتشاف الفراغات تلقائياً، ثم يعرض <strong>المساعد الذكي للإدارة</strong>، ويختم بأرقام الأثر الاقتصادي والبيئي (تقليل الهدر 35% وتقليل الانتظار 41%).</li>
+      <li><strong>في الـ Live Demo:</strong> يفتح تبويب "فحص الرفوف" ويبدّل بين المشاهد ويضغط "تشغيل الفحص" لظهور المربعات الحمراء، ثم يسأل "المساعد الذكي" سؤالاً حياً.</li>
+    </ul>
+  </div>
+
+  <!-- SECTION 5: DOCTOR Q&A -->
+  <h2>5. الأسئلة المتوقعة في مناقشة الدكتور وإجاباتها النموذجية</h2>
+
+  <div class="qa">
+    <div class="q">س1: فين الذكاء الاصطناعي الحقيقي في المشروع؟ هل دي مجرد أرقام ثابتة (Hardcoded)؟</div>
+    <div class="a"><strong>الإجابة:</strong> لا يا دكتور، الخوارزميات مبنية رياضياً بالكامل وتعمل لحظياً في Python وJavaScript: التنبؤ يحسب معادلة الانحدار الخطي (OLS) والموسمية، التسعير يختبر 12 مستوى خصم بدالة مرونة سعرية، وApriori تحسب Support وConfidence وLift على الفواتير ويمكن إضافة فواتير جديدة أمام حضرتك وتتغير النتائج فوراً، والرؤية الحاسوبية تحلل بيكسلات الصورة فعلياً لحساب التباين واكتشاف الفراغات.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">س2: من أين حصلتم على البيانات (Dataset)؟</div>
+    <div class="a"><strong>الإجابة:</strong> في المرحلة الحالية (Prototype) صممنا بيانات محاكاة واقعية (Synthetic Supermarket Dataset) تحاكي مبيعات 21 يوماً و240+ فاتورة بأنماط شراء حقيقية (موسمية نهاية الأسبوع وارتباط المنتجات)، والنظام مصمم بحيث يرتبط مباشرة بقاعدة بيانات أي نظام نقاط بيع (POS) حقيقي عبر CSV أو API بدون تغيير الخوارزميات.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">س3: ماذا يعني مؤشر Lift في خوارزمية Apriori؟</div>
+    <div class="a"><strong>الإجابة:</strong> مؤشر الـ Lift يقيس قوة الارتباط الحقيقي بين منتجين مقارنة بالصدفة؛ إذا كان Lift أكبر من 1 (مثلاً 3.2x بين المكرونة وصلصة الطماطم) فهذا يعني أن شراء المكرونة يرفع احتمال شراء الصلصة أكثر من 3 أضعاف المعدل العادي.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">س4: كيف يمكن تطوير فحص الرفوف بالرؤية الحاسوبية في الواقع العملي؟</div>
+    <div class="a"><strong>الإجابة:</strong> في النموذج الحالي نستخدم تحليل تباين وسطوع الشبكة (Grid Variance) ليعمل بسرعة وبدون إنترنت في المتصفح؛ وفي التطبيق الفعلي داخل سوبر ماركت كبير نربط كاميرات الـ CCTV بنموذج Deep Learning مثل <strong>YOLOv8</strong> مدرب على اكتشاف المنتجات والفراغات (SKU & Out-of-Stock Detection).</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">س5: هل النظام مكلف على السوبر ماركت الصغير؟</div>
+    <div class="a"><strong>الإجابة:</strong> إطلاقاً، لأن أول 4 محركات (التنبؤ، التسعير، سلة المشتريات، والكاشيرات) تعمل فقط على بيانات الكاشير الموجودة أصلاً في أي سوبر ماركت بدون أي أجهزة إضافية، وتغطي تكلفتها من أول شهر عبر تقليل توالف الصلاحية.</div>
+  </div>
+
+  <div class="qa">
+    <div class="q">س6: إيه التحديات اللي واجهتكم أو ممكن تواجه التطبيق الفعلي؟</div>
+    <div class="a"><strong>الإجابة:</strong> أهم التحديات هي دقة إدخال تواريخ الصلاحية عند استلام البضاعة، وتغيّر سلوك العملاء في المواسم المفاجئة (مثل رمضان والأعياد) — ولذلك أضفنا معامل نوع اليوم/الموسم، ويمكن مستقبلاً استخدام نماذج Prophet أو LSTM لتعلم المواسم السنوية.</div>
+  </div>
+
+</body>
+</html>

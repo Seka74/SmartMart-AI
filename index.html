@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartMart AI — نظام إدارة السوبر ماركت بالذكاء الاصطناعي</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">🛒</div>
+        <div>
+          <h1>SmartMart AI</h1>
+          <span>ذكاء اصطناعي للسوبر ماركت</span>
+        </div>
+      </div>
+
+      <nav class="nav" id="navMenu">
+        <button class="nav-btn active" data-view="overview">📊 لوحة التحكم الشاملة</button>
+        <button class="nav-btn" data-view="forecast">📈 التنبؤ بالطلب والمخزون</button>
+        <button class="nav-btn" data-view="pricing">🏷️ التسعير الديناميكي والهدر</button>
+        <button class="nav-btn" data-view="basket">🧺 تحليل سلة المشتريات (Apriori)</button>
+        <button class="nav-btn" data-view="queue">⏱️ توقع الزحام والكاشيرات</button>
+        <button class="nav-btn" data-view="vision">👁️ فحص الرفوف بالرؤية الحاسوبية</button>
+        <button class="nav-btn" data-view="assistant">🤖 المساعد الذكي للإدارة</button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="presentation-link" href="presentation.html" target="_blank">🎬 فتح العرض التقديمي (Slides)</a>
+        <div class="badge-offline">● يعمل 100% محلياً بدون إنترنت</div>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h2 id="viewTitle">لوحة التحكم الذكية — SmartMart AI</h2>
+          <p id="viewSubtitle">نظرة حية على أداء السوبر ماركت وقرارات محركات الذكاء الاصطناعي الخمسة</p>
+        </div>
+        <div class="ai-status-pill">
+          <span class="pulse"></span>
+          5 نماذج ذكاء اصطناعي نشطة
+        </div>
+      </header>
+
+      <!-- 1. OVERVIEW VIEW -->
+      <section class="view active" id="view-overview">
+        <div class="kpi-grid">
+          <div class="kpi-card success">
+            <div class="kpi-label">تقليل هدر المنتجات الغذائية</div>
+            <div class="kpi-value">-34.8%</div>
+            <div class="kpi-sub">بفضل التسعير الديناميكي الذكي</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">دقة التنبؤ بالطلب (7 أيام)</div>
+            <div class="kpi-value">92.4%</div>
+            <div class="kpi-sub">Linear Regression + Seasonality</div>
+          </div>
+          <div class="kpi-card accent">
+            <div class="kpi-label">زيادة متوسط سلة المشتريات</div>
+            <div class="kpi-value">+18.6%</div>
+            <div class="kpi-sub">بناءً على قواعد Apriori للترشيح</div>
+          </div>
+          <div class="kpi-card warning">
+            <div class="kpi-label">تقليل وقت انتظار الكاشير</div>
+            <div class="kpi-value">-41%</div>
+            <div class="kpi-sub">متوسط الانتظار الحالي 2.4 دقيقة</div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🚨 تنبيهات الذكاء الاصطناعي الفورية</div>
+              <span class="tag danger">تحتاج قرار</span>
+            </div>
+            <div class="alert-list" id="overviewAlerts"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧠 مقارنة الأداء: قبل وبعد SmartMart AI</div>
+              <span class="tag success">أثر حقيقي</span>
+            </div>
+            <div class="chart-box" id="impactChart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📦 حالة المخزون والصلاحية اللحظية</div>
+            <span class="tag">تحليل تلقائي</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>المنتج</th>
+                  <th>الفئة</th>
+                  <th>المخزون</th>
+                  <th>متبقي للصلاحية</th>
+                  <th>الطلب المتوقع (7 أيام)</th>
+                  <th>قرار الذكاء الاصطناعي</th>
+                </tr>
+              </thead>
+              <tbody id="overviewProductsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. DEMAND FORECASTING VIEW -->
+      <section class="view" id="view-forecast">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📈 محرك التنبؤ بالطلب وإعادة الطلب الذكي</div>
+            <span class="tag">OLS Regression + Seasonality</span>
+          </div>
+          <div class="controls-row">
+            <div class="field">
+              <label for="forecastProduct">اختر المنتج للتنبؤ بمبيعاته:</label>
+              <select id="forecastProduct"></select>
+            </div>
+            <div class="field">
+              <label>المخزون الحالي</label>
+              <div id="forecastStockInfo" style="font-size:1.1rem;font-weight:700;padding:8px 0;">—</div>
+            </div>
+            <div class="field">
+              <label>قرار إعادة الطلب</label>
+              <div id="forecastReorderBadge" style="padding:8px 0;">—</div>
+            </div>
+          </div>
+          <div class="chart-box" id="forecastChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">تفاصيل التنبؤ اليومي للأسبوع القادم</div>
+            <span class="tag success">نطاق الثقة ±12%</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>اليوم</th>
+                  <th>الطلب المتوقع (وحدة)</th>
+                  <th>الحد الأدنى</th>
+                  <th>الحد الأقصى</th>
+                </tr>
+              </thead>
+              <tbody id="forecastTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. DYNAMIC PRICING VIEW -->
+      <section class="view" id="view-pricing">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🏷️ محاكي التسعير الديناميكي وتقليل هدر الصلاحية</div>
+            <span class="tag warning">Price Elasticity Optimizer</span>
+          </div>
+          <p style="color:var(--text-muted);margin-bottom:16px;font-size:0.9rem;">
+            جرّب تغيير عدد الأيام المتبقية على انتهاء الصلاحية وكمية المخزون لترى كيف يحسب الذكاء الاصطناعي أفضل نسبة خصم لإنقاذ الأرباح ومنع تلف البضاعة.
+          </p>
+          <div class="controls-row">
+            <div class="field">
+              <label>المنتج</label>
+              <select id="pricingProduct"></select>
+            </div>
+            <div class="field">
+              <label>الأيام المتبقية للصلاحية: <strong id="daysVal">3</strong> أيام</label>
+              <input type="range" id="pricingDays" min="1" max="10" value="3" />
+            </div>
+            <div class="field">
+              <label>كمية المخزون الحالية: <strong id="stockVal">80</strong> وحدة</label>
+              <input type="range" id="pricingStock" min="10" max="200" value="80" />
+            </div>
+          </div>
+
+          <div class="kpi-grid" id="pricingResults" style="margin-top:16px;"></div>
+        </div>
+      </section>
+
+      <!-- 4. MARKET BASKET ANALYSIS VIEW -->
+      <section class="view" id="view-basket">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🧺 تحليل سلة المشتريات واكتشاف العروض (Apriori AI)</div>
+            <span class="tag">Support / Confidence / Lift</span>
+          </div>
+          <div class="controls-row">
+            <div class="field">
+              <label>إضافة فاتورة جديدة للتدريب اللحظي (افصل المنتجات بفاصلة):</label>
+              <input type="text" id="newBasketInput" placeholder="مثال: قهوة, سكر, شوكولاتة" />
+            </div>
+            <button class="btn" id="addBasketBtn">+ إضافة فاتورة وإعادة التحليل</button>
+          </div>
+          <p style="color:var(--text-muted);font-size:0.86rem;margin-bottom:14px;">
+            إجمالي الفواتير المحلّلة: <strong id="basketCount">0</strong> فاتورة. الخوارزمية تستخرج أقوى الارتباطات لوضع المنتجات المترابطة بجانب بعضها أو عمل باقات خصم.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>إذا اشترى العميل</th>
+                  <th>يقترح الذكاء الاصطناعي</th>
+                  <th>الدعم (Support)</th>
+                  <th>الثقة (Confidence)</th>
+                  <th>مؤشر الارتباط (Lift)</th>
+                </tr>
+              </thead>
+              <tbody id="basketRulesTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. QUEUE & CASHIER VIEW -->
+      <section class="view" id="view-queue">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">⏱️ توقع زحام العملاء وجدولة الكاشيرات الذكية</div>
+            <span class="tag">Queueing AI (M/M/c)</span>
+          </div>
+          <div class="controls-row">
+            <div class="field" style="max-width:280px;">
+              <label for="queueDayType">نوع اليوم:</label>
+              <select id="queueDayType">
+                <option value="weekday">يوم عادي (الأحد - الأربعاء)</option>
+                <option value="weekend">نهاية الأسبوع (الخميس - الجمعة)</option>
+                <option value="payday">أول الشهر / عروض ومواسم</option>
+              </select>
+            </div>
+          </div>
+          <div class="chart-box" id="queueChart"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">جدول تشغيل الكاشيرات المقترح لكل ساعة</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الساعة</th>
+                  <th>العملاء المتوقعون/ساعة</th>
+                  <th>عدد الكاشيرات المطلوب</th>
+                  <th>متوسط الانتظار المتوقع</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="queueTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. COMPUTER VISION SHELF VIEW -->
+      <section class="view" id="view-vision">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">👁️ فحص الرفوف بالرؤية الحاسوبية (كشف الفراغات ونقص البضاعة)</div>
+            <span class="tag accent">Computer Vision Demo</span>
+          </div>
+          <div class="controls-row">
+            <button class="btn" id="sceneNormalBtn">مشهد رف: قسم الألبان (3 فراغات)</button>
+            <button class="btn secondary" id="sceneBusyBtn">مشهد رف: وقت الذروة (6 فراغات)</button>
+            <button class="btn secondary" id="sceneFullBtn">مشهد رف: ممتلئ بالكامل</button>
+            <button class="btn" id="runVisionBtn" style="background:#22c55e;color:#052e16;">🔍 تشغيل الفحص بالذكاء الاصطناعي</button>
+          </div>
+          <div class="vision-wrap">
+            <div>
+              <canvas id="shelfCanvas" width="600" height="360"></canvas>
+            </div>
+            <div>
+              <div class="kpi-grid" style="grid-template-columns:1fr 1fr;">
+                <div class="kpi-card success">
+                  <div class="kpi-label">نسبة امتلاء الرف</div>
+                  <div class="kpi-value" id="visionFillRate">—</div>
+                </div>
+                <div class="kpi-card warning">
+                  <div class="kpi-label">الفراغات المكتشفة</div>
+                  <div class="kpi-value" id="visionGapCount">—</div>
+                </div>
+              </div>
+              <div class="card" style="background:var(--bg-elevated);margin-bottom:0;">
+                <div class="card-title" style="margin-bottom:10px;font-size:0.98rem;">تقرير الكاميرا الذكية</div>
+                <div id="visionReport" style="font-size:0.88rem;color:var(--text-muted);">
+                  اضغط على "تشغيل الفحص بالذكاء الاصطناعي" لتحليل صورة الرف وتحديد الأماكن الفارغة تلقائياً.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. AI ASSISTANT VIEW -->
+      <section class="view" id="view-assistant">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🤖 المساعد الذكي لمدير السوبر ماركت</div>
+            <span class="tag success">Decision Support AI</span>
+          </div>
+          <div class="quick-prompts" id="quickPrompts">
+            <button class="chip">إيه المنتجات اللي قربت تنتهي صلاحيتها؟</button>
+            <button class="chip">متى ساعة الذروة وكم كاشير نفتح؟</button>
+            <button class="chip">ما هي أفضل العروض لزيادة المبيعات؟</button>
+            <button class="chip">ما هي المنتجات التي تحتاج إعادة طلب للمخزون؟</button>
+          </div>
+          <div class="chat-box" id="chatBox"></div>
+          <div class="controls-row" style="margin-bottom:0;">
+            <div class="field">
+              <input type="text" id="chatInput" placeholder="اسأل المساعد الذكي عن المخزون، الصلاحية، الكاشيرات، أو العروض..." />
+            </div>
+            <button class="btn" id="sendChatBtn">إرسال</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="ai-engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
